@@ -1,4 +1,7 @@
-{{ if not .Site.IsServer }}
-  {{ template "_internal/google_analytics.html" . }}
-  {{ template "_internal/google_analytics_async.html" . }}
+{{ with .Site.GoogleAnalytics }}
+  {{ if templates.Exists "_internal/google_analytics.html" }}
+    {{ template "_internal/google_analytics.html" . }}
+  {{ else if templates.Exists "_internal/google_analytics_async.html" }}
+    {{ template "_internal/google_analytics_async.html" . }}
+  {{ end }}
 {{ end }}
