@@ -4,23 +4,12 @@
       {{ partial "svgs/etc/translate.svg" (dict "width" 22 "height" 22) }}      
     </button>
     <div class="dropdown-content">
-      {{ $siteLanguages := .Site.Languages }}
-      {{ $pageLang := .Page.Lang }}
+      {{ $pageLang := .Page.Language.Lang }}
       {{ range .Page.AllTranslations }}
-        {{ $translation := . }}
-        {{ range $siteLanguages }}
-          {{ if eq $translation.Lang .Lang }}
-          {{ $selected := false }}
-            {{ if eq $pageLang .Lang }}
-              {{ if .LanguageName }}
-                <a href="{{ $translation.Permalink }}" data-lang="{{ .Lang }}" class="dropdown-item is-active">{{ .LanguageName }}</a>
-              {{ end }}
-            {{ else }}
-              {{ if .LanguageName }}
-                <a href="{{ $translation.Permalink }}" data-lang="{{ .Lang }}" class="dropdown-item">{{ .LanguageName }}</a>
-              {{ end }}
-            {{ end }}
-          {{ end }}
+        {{ $lang := .Language.Lang }}
+        {{ $permalink := .Permalink }}
+        {{ with .Language.Label }}
+          <a href="{{ $permalink }}" data-lang="{{ $lang }}" class="dropdown-item{{ if eq $pageLang $lang }} is-active{{ end }}">{{ . }}</a>
         {{ end }}
       {{ end }}
     </div>
